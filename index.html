@@ -227,7 +227,7 @@ const SHEET_CSV_URL = "";
 // ※ 임시로 모두 7×4. 실제 책장 사진을 보고 고칠 예정.
 const SHELVES = {
   "거실":   { cols: 7, rows: 4 },
-  "안방":   { cols: 7, rows: 5 },
+  "안방":   { cols: 7, rows: 5, colRows: { F: 3 } }, // F열만 큰 칸 3개
   "작은방": { cols: 7, rows: 4 },
 };
 
@@ -449,8 +449,13 @@ function parseLoc(loc) {
   if (!shelf) return null;
   const col = m[2].toUpperCase().charCodeAt(0) - 65;
   const row = parseInt(m[3], 10) - 1;
-  if (col < 0 || col >= shelf.cols || row < 0 || row >= shelf.rows) return null;
+  if (col < 0 || col >= shelf.cols || row < 0 || row >= rowsOf(shelf, col)) return null;
   return { room, col, row, shelf };
+}
+
+// 열마다 칸 수가 다를 수 있어요(예: 안방 F열은 3칸)
+function rowsOf(shelf, col) {
+  return (shelf.colRows || {})[String.fromCharCode(65 + col)] || shelf.rows;
 }
 
 function shelfMap(loc) {
@@ -463,21 +468,38 @@ function shelfMap(loc) {
   title.textContent = `${p.room} 책장`;
   const grid = document.createElement("div");
   grid.className = "shelf-grid";
+  // 칸 수가 다른 열도 같은 높이에 맞도록, 전체 높이를 잘게 나눈 줄(unit) 위에 칸을 span으로 배치
+  const counts = [...Array(p.shelf.cols).keys()].map(c => rowsOf(p.shelf, c));
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const units = counts.reduce((a, n) => a * n / gcd(a, n), 1);
   grid.style.gridTemplateColumns = `16px repeat(${p.shelf.cols}, 30px)`;
-  grid.appendChild(document.createElement("div")); // 왼쪽 위 빈칸
+  grid.style.gridTemplateRows = `16px repeat(${units}, ${(27 * p.shelf.rows / units).toFixed(3)}px)`;
+  grid.style.rowGap = "0";
+  const place = (el, col, start, span) => {
+    el.style.gridColumn = String(col + 1);
+    el.style.gridRow = `${start + 2} / span ${span}`;
+    grid.appendChild(el);
+  };
   for (let c = 0; c < p.shelf.cols; c++) {
     const h = document.createElement("div"); h.className = "h"; h.textContent = String.fromCharCode(65 + c);
+    h.style.gridColumn = String(c + 2); h.style.gridRow = "1";
     grid.appendChild(h);
   }
+  const rowSpan = units / p.shelf.rows;
   for (let r = 0; r < p.shelf.rows; r++) {
     const h = document.createElement("div"); h.className = "h"; h.textContent = r + 1;
-    grid.appendChild(h);
-    for (let c = 0; c < p.shelf.cols; c++) {
+    h.style.alignSelf = "center";
+    place(h, 0, r * rowSpan, rowSpan);
+  }
+  counts.forEach((n, c) => {
+    const span = units / n;
+    for (let r = 0; r < n; r++) {
       const cell = document.createElement("div");
       cell.className = "cell" + (!p.top && r === p.row && c === p.col ? " here" : "");
-      grid.appendChild(cell);
+      cell.style.height = "auto"; cell.style.margin = "1.5px 0";
+      place(cell, c + 1, r * span, span);
     }
-  }
+  });
   // 책장 위 공간
   const top = document.createElement("div");
   top.className = "shelf-top" + (p.top ? " here" : "");
