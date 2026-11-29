@@ -201,7 +201,7 @@
   <a href="schedule.html">모임 일정</a>
 </nav>
 <div class="bar" id="bar">
-  <input id="search" type="search" placeholder="게임 이름 검색" autocomplete="off">
+  <input id="search" type="search" placeholder="게임 이름·장르·주인 검색" autocomplete="off">
   <button id="ftoggle" aria-controls="filters" aria-expanded="true">필터 <span id="fcount">▲</span><span class="badge" id="fbadge"></span></button>
 </div>
 <section id="filters">
@@ -376,7 +376,8 @@ function isBest(x) {
 }
 
 function matches(x) {
-  if (query && !norm(x.name).includes(query)) return false;
+  // 이름뿐 아니라 장르·세부장르·주인·확장 이름으로도 검색돼요 (예: "머더" → 머더미스터리, "노을" → 노을 게임)
+  if (query && ![x.name, x.genre, x.sub, x.owner, x.exp].some(v => norm(v || "").includes(query))) return false;
   if (sel.genre.size && !sel.genre.has(x.genre)) return false;
   if (sel.sub.size && !sel.sub.has(x.sub)) return false;
   if (sel.players !== null) {
