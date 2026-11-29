@@ -4,39 +4,56 @@
     "dbId": "412730",
     "webUrl": "https://www.daangn.com/kr/group/xgfk9uzqfji2/"
   },
-  "fetchedAt": "2026-11-27T00:48:48.215Z",
+  "fetchedAt": "2026-11-29T00:35:33.245Z",
   "meetups": [
     {
-      "id": "306739925",
-      "name": "[파티]불금 누구든지 오세요~~신입환영",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261120/51c0c50a-25e0-452c-bbb6-ef65f39a7daa.jpeg?service=community",
-      "groupOnly": false,
+      "id": "306872973",
+      "name": "[초급전략]윙스팬, 하모니즈",
+      "image": "https://img.kr.gcp-karroter.net/community/community/20261128/fe9328e0-f26d-435a-935b-08dc7f2d86ad.png?service=community",
+      "groupOnly": true,
       "status": "OPENED",
-      "current": 6,
-      "max": 15,
-      "meetAt": "2026-11-27T10:00:00Z",
+      "current": 1,
+      "max": 4,
+      "meetAt": "2026-11-30T11:00:00Z",
       "place": {
-        "name": "아지트",
-        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
-        "lat": 35.699107005496884,
-        "lon": 128.4599614057363
+        "name": "쏭지트",
+        "address": "대구광역시 달성군 유가읍 테크노북로9길 16",
+        "lat": 35.69252223659525,
+        "lon": 128.46518563103916
       },
       "guests": []
     },
     {
-      "id": "306835581",
-      "name": "[파티][초급]일요일 시간되시는 분~",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261125/4fe65402-a028-4cd1-b4d5-701620765429.jpeg?service=community",
-      "groupOnly": false,
+      "id": "306884220",
+      "name": "[초급전략]3-4인겜 의논해서 결정",
+      "image": null,
+      "groupOnly": true,
+      "status": "OPENED",
+      "current": 1,
+      "max": 4,
+      "meetAt": "2026-12-01T11:00:00Z",
+      "place": {
+        "name": "쏭지트",
+        "address": "대구광역시 달성군 유가읍 테크노북로9길 16",
+        "lat": 35.69265243924093,
+        "lon": 128.4652455311982
+      },
+      "guests": []
+    },
+    {
+      "id": "306884497",
+      "name": "[초급전략]3-4인겜 보고 정합시다~",
+      "image": null,
+      "groupOnly": true,
       "status": "OPENED",
       "current": 2,
-      "max": 20,
-      "meetAt": "2026-11-28T15:00:00Z",
+      "max": 4,
+      "meetAt": "2026-12-02T11:00:00Z",
       "place": {
-        "name": "아지트",
-        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
-        "lat": 35.69911024516793,
-        "lon": 128.45995453268165
+        "name": "쏭지트",
+        "address": "대구광역시 달성군 유가읍 테크노북로9길 16",
+        "lat": 35.69265243924093,
+        "lon": 128.4652455311982
       },
       "guests": []
     },
