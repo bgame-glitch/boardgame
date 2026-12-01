@@ -4,25 +4,8 @@
     "dbId": "412730",
     "webUrl": "https://www.daangn.com/kr/group/xgfk9uzqfji2/"
   },
-  "fetchedAt": "2026-11-29T00:35:33.245Z",
+  "fetchedAt": "2026-12-01T01:01:09.386Z",
   "meetups": [
-    {
-      "id": "306872973",
-      "name": "[초급전략]윙스팬, 하모니즈",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261128/fe9328e0-f26d-435a-935b-08dc7f2d86ad.png?service=community",
-      "groupOnly": true,
-      "status": "OPENED",
-      "current": 1,
-      "max": 4,
-      "meetAt": "2026-11-30T11:00:00Z",
-      "place": {
-        "name": "쏭지트",
-        "address": "대구광역시 달성군 유가읍 테크노북로9길 16",
-        "lat": 35.69252223659525,
-        "lon": 128.46518563103916
-      },
-      "guests": []
-    },
     {
       "id": "306884220",
       "name": "[초급전략]3-4인겜 의논해서 결정",
@@ -46,7 +29,7 @@
       "image": null,
       "groupOnly": true,
       "status": "OPENED",
-      "current": 2,
+      "current": 3,
       "max": 4,
       "meetAt": "2026-12-02T11:00:00Z",
       "place": {
@@ -58,19 +41,36 @@
       "guests": []
     },
     {
-      "id": "306610132",
-      "name": "서스펙트 게임 2차",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261102/f5393e93-91ad-4dcd-befa-0f10bca1cc92.png?service=community",
-      "groupOnly": true,
-      "status": "FULLY_RECRUITED",
+      "id": "306916734",
+      "name": "[파티]놀러오실분~~",
+      "image": null,
+      "groupOnly": false,
+      "status": "OPENED",
       "current": 3,
-      "max": 3,
-      "meetAt": "2026-12-04T11:00:00Z",
+      "max": 15,
+      "meetAt": "2026-12-03T10:30:00Z",
       "place": {
-        "name": "쏭지트",
-        "address": "대구광역시 달성군 유가읍 테크노북로9길 16",
-        "lat": 35.69239782585322,
-        "lon": 128.46517897189983
+        "name": "아지트",
+        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
+        "lat": 35.69912080811048,
+        "lon": 128.45997657891212
+      },
+      "guests": []
+    },
+    {
+      "id": "306916756",
+      "name": "[파티]불금인데 같이 놀아요~~",
+      "image": null,
+      "groupOnly": false,
+      "status": "OPENED",
+      "current": 1,
+      "max": 15,
+      "meetAt": "2026-12-04T10:30:00Z",
+      "place": {
+        "name": "아지트",
+        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
+        "lat": 35.69908298956891,
+        "lon": 128.45996966250289
       },
       "guests": []
     }
