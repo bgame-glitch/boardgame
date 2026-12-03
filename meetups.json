@@ -4,49 +4,15 @@
     "dbId": "412730",
     "webUrl": "https://www.daangn.com/kr/group/xgfk9uzqfji2/"
   },
-  "fetchedAt": "2026-12-01T01:01:09.386Z",
+  "fetchedAt": "2026-12-03T01:49:11.475Z",
   "meetups": [
-    {
-      "id": "306884220",
-      "name": "[초급전략]3-4인겜 의논해서 결정",
-      "image": null,
-      "groupOnly": true,
-      "status": "OPENED",
-      "current": 1,
-      "max": 4,
-      "meetAt": "2026-12-01T11:00:00Z",
-      "place": {
-        "name": "쏭지트",
-        "address": "대구광역시 달성군 유가읍 테크노북로9길 16",
-        "lat": 35.69265243924093,
-        "lon": 128.4652455311982
-      },
-      "guests": []
-    },
-    {
-      "id": "306884497",
-      "name": "[초급전략]3-4인겜 보고 정합시다~",
-      "image": null,
-      "groupOnly": true,
-      "status": "OPENED",
-      "current": 3,
-      "max": 4,
-      "meetAt": "2026-12-02T11:00:00Z",
-      "place": {
-        "name": "쏭지트",
-        "address": "대구광역시 달성군 유가읍 테크노북로9길 16",
-        "lat": 35.69265243924093,
-        "lon": 128.4652455311982
-      },
-      "guests": []
-    },
     {
       "id": "306916734",
       "name": "[파티]놀러오실분~~",
       "image": null,
       "groupOnly": false,
       "status": "OPENED",
-      "current": 3,
+      "current": 5,
       "max": 15,
       "meetAt": "2026-12-03T10:30:00Z",
       "place": {
@@ -71,6 +37,57 @@
         "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
         "lat": 35.69908298956891,
         "lon": 128.45996966250289
+      },
+      "guests": []
+    },
+    {
+      "id": "306957468",
+      "name": "[초급]인원보고 겜 정해요~",
+      "image": null,
+      "groupOnly": true,
+      "status": "OPENED",
+      "current": 1,
+      "max": 8,
+      "meetAt": "2026-12-07T10:30:00Z",
+      "place": {
+        "name": "아지트",
+        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
+        "lat": 35.69912365025597,
+        "lon": 128.45994559212932
+      },
+      "guests": []
+    },
+    {
+      "id": "306919344",
+      "name": "[머더]늑대인간 마을의 축제",
+      "image": "https://img.kr.gcp-karroter.net/community/community/20261130/4e6145c8-26d0-4d22-9e29-2fa4fd2c9e28.jpeg?service=community",
+      "groupOnly": true,
+      "status": "OPENED",
+      "current": 7,
+      "max": 8,
+      "meetAt": "2026-12-08T10:00:00Z",
+      "place": {
+        "name": "아지트",
+        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
+        "lat": 35.69912696797421,
+        "lon": 128.45998659021507
+      },
+      "guests": []
+    },
+    {
+      "id": "306948803",
+      "name": "[머더]0716",
+      "image": "https://img.kr.gcp-karroter.net/community/community/20261202/85ff3ae9-87a7-4ad4-98d4-e8298ccbfb90.jpeg?service=community",
+      "groupOnly": true,
+      "status": "FULLY_RECRUITED",
+      "current": 4,
+      "max": 4,
+      "meetAt": "2026-12-11T10:00:00Z",
+      "place": {
+        "name": "아지트",
+        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
+        "lat": 35.69912193588114,
+        "lon": 128.45993102070622
       },
       "guests": []
     }
