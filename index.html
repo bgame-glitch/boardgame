@@ -187,10 +187,10 @@
   }
   .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 
-  /* 책장 보기 탭: 방을 고르고, 칸을 누르면 그 칸의 게임 목록 */
-  #shelfview { padding: 12px 16px 40px; }
-  #sv-rooms { margin-bottom: 12px; }
-  #sv-map { max-width: 520px; margin: 0 auto 14px; }
+  /* 필터의 위치: 방을 고르면 큰 책장 그림, 칸을 누르면 그 칸 게임만 */
+  .sub-label { color: var(--muted); font-size: 11px; opacity: .8; }
+  #f-shelf { max-width: 420px; margin: 8px auto 0; }
+  #f-shelf:empty { display: none; }
   .bigshelf-top {
     display: block; width: 100%; margin: 0 0 4px; padding: 8px 0; border-radius: 8px; cursor: pointer;
     border: 1.5px dashed #b88a5a; background: transparent; color: var(--text); font-size: 14px;
@@ -201,14 +201,12 @@
   .bigshelf .h { font-size: 12px; color: #f5e6cf; text-align: center; line-height: 20px; font-weight: 600; }
   .bigshelf button {
     margin: 2px 0; border: none; border-radius: 5px; cursor: pointer; padding: 0;
-    background: #f3e7d3; color: #5a3a1a; font-size: 15px; font-weight: 700; min-width: 0;
+    background: #f3e7d3; color: #5a3a1a; font-size: 14px; font-weight: 700; min-width: 0;
   }
   .bigshelf button.empty { background: #d9c7aa; color: #a08868; font-weight: 400; }
   .bigshelf button.on, .bigshelf-top.on {
     background: var(--loc); color: #fff; border-color: var(--loc); box-shadow: 0 0 0 2px #fff inset;
   }
-  #sv-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--loc); }
-  #sv-title .hint { color: var(--muted); font-weight: 400; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -220,17 +218,9 @@
   </div>
 </header>
 <nav class="tabs">
-  <a href="./" id="tab-find" class="on" aria-current="page">게임 찾기</a>
-  <a href="./?view=shelf" id="tab-shelf">책장 보기</a>
+  <a href="./" class="on" aria-current="page">게임 찾기</a>
   <a href="schedule.html">모임 일정</a>
 </nav>
-<section id="shelfview" hidden>
-  <div class="chips" id="sv-rooms"></div>
-  <div id="sv-map"></div>
-  <div id="sv-title"></div>
-  <div id="sv-list"></div>
-</section>
-<div id="findview">
 <div class="bar" id="bar">
   <input id="search" type="search" placeholder="게임 이름·장르·주인 검색" autocomplete="off">
   <button id="ftoggle" aria-controls="filters" aria-expanded="true">필터 <span id="fcount">▲</span><span class="badge" id="fbadge"></span></button>
@@ -241,13 +231,14 @@
   <div class="group"><div class="label">인원</div><div class="chips" id="f-players"></div></div>
   <div class="group"><div class="label">난이도</div><div class="chips" id="f-diff"></div></div>
   <div class="group"><div class="label">플레이 시간</div><div class="chips" id="f-time"></div></div>
+  <div class="group"><div class="label">위치 <span class="sub-label">방을 고르면 책장 그림이 나와요. 칸을 누르면 그 칸 게임만 보여요</span></div>
+    <div class="chips" id="f-room"></div><div id="f-shelf"></div></div>
   <div class="group"><div class="label">정렬</div><div class="chips" id="f-sort"></div></div>
 </section>
 <main>
   <div id="count"></div>
   <div id="list"><div class="msg">불러오는 중…</div></div>
 </main>
-</div>
 
 <div id="sheet-bg"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 
@@ -274,7 +265,7 @@ const TIME_OPTIONS = [
 
 let games = [];
 let query = "";
-const sel = { genre: new Set(), sub: new Set(), players: null, diff: new Set(), time: new Set() };
+const sel = { genre: new Set(), sub: new Set(), players: null, diff: new Set(), time: new Set(), room: null, cell: null };
 
 const byName = (a, b) => a.name.localeCompare(b.name, "ko");
 const SORTS = {
@@ -417,6 +408,11 @@ function matches(x) {
     if (sel.players === 6 ? x.max < 6 : (x.min > sel.players || x.max < sel.players)) return false;
   }
   if (sel.diff.size && !sel.diff.has(x.diff)) return false;
+  if (sel.room) {
+    const p = parseLoc(x.loc);
+    if (!p || p.room !== sel.room) return false;
+    if (sel.cell && cellKey(p) !== sel.cell) return false;
+  }
   if (sel.time.size) {
     if (!x.time) return false;
     if (!TIME_OPTIONS.some(o => sel.time.has(o.key) && o.test(x.time))) return false;
@@ -438,7 +434,8 @@ function renderList() {
   const res = games.filter(matches).sort((a, b) =>
     (sel.players !== null ? isBest(b) - isBest(a) : 0) || SORTS[sortKey].fn(a, b));
   const bestCount = sel.players !== null ? res.filter(isBest).length : 0;
-  document.getElementById("count").textContent = `게임 ${res.length}개` + (bestCount ? ` · 🏆 베스트 ${bestCount}개 먼저` : "");
+  const where = sel.room ? `📍 ${sel.room}${sel.cell ? " " + (sel.cell === "top" ? "책장 위" : sel.cell) : ""} · ` : "";
+  document.getElementById("count").textContent = where + `게임 ${res.length}개` +(bestCount ? ` · 🏆 베스트 ${bestCount}개 먼저` : "");
   if (!res.length) { list.innerHTML = '<div class="empty">조건에 맞는 게임이 없어요</div>'; return; }
   list.innerHTML = "";
   res.forEach(x => list.appendChild(makeCard(x, sel.players !== null && isBest(x))));
@@ -472,34 +469,28 @@ function makeCard(x, showBest) {
     return el;
 }
 
-// ---------- 책장 보기 탭 ----------
-// 방을 고르면 큰 책장 그림이 나오고, 칸마다 게임 수가 적혀 있어요. 칸을 누르면 그 칸의 게임 목록이 아래에 나와요.
-const sv = { room: Object.keys(SHELVES)[0], cell: null }; // cell: "top" 또는 "C2" 같은 칸 이름
+// ---------- 필터의 위치 (방 + 책장 그림) ----------
+// 방을 고르면 필터 안에 큰 책장 그림이 나오고 칸마다 게임 수가 적혀 있어요. 칸을 누르면 그 칸 게임만 목록에 나와요.
 const cellKey = p => p.top ? "top" : String.fromCharCode(65 + p.col) + (p.row + 1);
 
-function gamesIn(room, key) {
-  return games.filter(x => { const p = parseLoc(x.loc); return p && p.room === room && cellKey(p) === key; })
-    .sort(byName);
-}
-
-function renderShelfView() {
-  // 방 고르기
-  const rooms = document.getElementById("sv-rooms"); rooms.innerHTML = "";
+function renderRoomFilter() {
+  const rooms = document.getElementById("f-room"); rooms.innerHTML = "";
   Object.keys(SHELVES).forEach(r => {
     const n = games.filter(x => (parseLoc(x.loc) || {}).room === r).length;
-    rooms.appendChild(chip(`${r} (${n})`, sv.room === r, () => { sv.room = r; sv.cell = null; renderShelfView(); }));
+    rooms.appendChild(chip(`${r} (${n})`, sel.room === r, () => {
+      sel.room = sel.room === r ? null : r; sel.cell = null; update();
+    }));
   });
+  const map = document.getElementById("f-shelf"); map.innerHTML = "";
+  if (!sel.room) return;
 
-  // 칸별 게임 수
-  const shelf = SHELVES[sv.room];
+  const shelf = SHELVES[sel.room];
   const count = {};
-  games.forEach(x => { const p = parseLoc(x.loc); if (p && p.room === sv.room) count[cellKey(p)] = (count[cellKey(p)] || 0) + 1; });
-
-  const map = document.getElementById("sv-map"); map.innerHTML = "";
-  const pick = key => { sv.cell = sv.cell === key ? null : key; renderShelfView(); };
+  games.forEach(x => { const p = parseLoc(x.loc); if (p && p.room === sel.room) count[cellKey(p)] = (count[cellKey(p)] || 0) + 1; });
+  const pick = key => { sel.cell = sel.cell === key ? null : key; update(); };
 
   const top = document.createElement("button");
-  top.className = "bigshelf-top" + (sv.cell === "top" ? " on" : "");
+  top.className = "bigshelf-top" + (sel.cell === "top" ? " on" : "");
   top.textContent = `책장 위 · ${count.top || 0}개`;
   top.onclick = () => pick("top");
   map.appendChild(top);
@@ -510,7 +501,7 @@ function renderShelfView() {
   const gcd = (a, b) => b ? gcd(b, a % b) : a;
   const units = counts.reduce((a, n) => a * n / gcd(a, n), 1);
   grid.style.gridTemplateColumns = `20px repeat(${shelf.cols}, minmax(0, 1fr))`;
-  grid.style.gridTemplateRows = `20px repeat(${units}, ${(52 * shelf.rows / units).toFixed(3)}px)`;
+  grid.style.gridTemplateRows = `20px repeat(${units}, ${(40 * shelf.rows / units).toFixed(3)}px)`;
   const place = (el, col, start, span) => {
     el.style.gridColumn = String(col + 1); el.style.gridRow = `${start + 2} / span ${span}`; grid.appendChild(el);
   };
@@ -528,39 +519,15 @@ function renderShelfView() {
       const key = String.fromCharCode(65 + c) + (r + 1);
       const b = document.createElement("button");
       const k = count[key] || 0;
-      b.className = (k ? "" : "empty") + (sv.cell === key ? " on" : "");
+      b.className = (k ? "" : "empty") + (sel.cell === key ? " on" : "");
       b.textContent = k || "·";
-      b.setAttribute("aria-label", `${sv.room} ${key} 게임 ${k}개`);
+      b.setAttribute("aria-label", `${sel.room} ${key} 게임 ${k}개`);
       b.onclick = () => pick(key);
       place(b, c + 1, r * (units / n), units / n);
     }
   });
   map.appendChild(grid);
-
-  // 고른 칸의 게임 목록
-  const title = document.getElementById("sv-title");
-  const list = document.getElementById("sv-list"); list.innerHTML = "";
-  if (!sv.cell) { title.innerHTML = '<span class="hint">칸을 누르면 그 칸에 있는 게임이 나와요</span>'; return; }
-  const res = gamesIn(sv.room, sv.cell);
-  title.textContent = `📍 ${sv.room} ${sv.cell === "top" ? "책장 위" : sv.cell} · 게임 ${res.length}개`;
-  if (!res.length) { list.innerHTML = '<div class="empty">이 칸에는 등록된 게임이 없어요</div>'; return; }
-  res.forEach(x => list.appendChild(makeCard(x, false)));
 }
-
-// 게임 찾기 ↔ 책장 보기 전환 (주소: ./ 와 ./?view=shelf)
-function setView(view, push) {
-  const shelfOn = view === "shelf";
-  document.getElementById("findview").hidden = shelfOn;
-  document.getElementById("shelfview").hidden = !shelfOn;
-  document.getElementById("tab-find").classList.toggle("on", !shelfOn);
-  document.getElementById("tab-shelf").classList.toggle("on", shelfOn);
-  document.getElementById("tab-find").toggleAttribute("aria-current", !shelfOn);
-  document.getElementById("tab-shelf").toggleAttribute("aria-current", shelfOn);
-  if (push) history.replaceState(null, "", shelfOn ? "./?view=shelf" : "./");
-  if (shelfOn) renderShelfView();
-}
-document.getElementById("tab-find").onclick = e => { e.preventDefault(); setView("find", true); };
-document.getElementById("tab-shelf").onclick = e => { e.preventDefault(); setView("shelf", true); };
 
 // ---------- 책장 지도 ----------
 // "거실 C2" → { room: "거실", col: 2(0부터), row: 1(0부터) }
@@ -721,7 +688,7 @@ sheetBg.addEventListener("click", e => { if (e.target === sheetBg) closeSheet();
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 
 // ---------- 시작 ----------
-function update() { renderFilters(); renderList(); updateBadge(); }
+function update() { renderFilters(); renderRoomFilter(); renderList(); updateBadge(); }
 
 // ---------- 필터 열기/접기 ----------
 const filtersEl = document.getElementById("filters");
@@ -729,7 +696,7 @@ const toggleBtn = document.getElementById("ftoggle");
 const barEl = document.getElementById("bar");
 
 function updateBadge() {
-  const n = sel.genre.size + sel.sub.size + (sel.players !== null ? 1 : 0) + sel.diff.size + sel.time.size;
+  const n = sel.genre.size + sel.sub.size + (sel.players !== null ? 1 : 0) + sel.diff.size + sel.time.size + (sel.room ? 1 : 0);
   document.getElementById("fbadge").textContent = n ? n : "";
 }
 
@@ -763,17 +730,14 @@ document.getElementById("search").addEventListener("input", e => {
 });
 
 document.getElementById("reset").onclick = () => {
-  sel.genre.clear(); sel.sub.clear(); sel.diff.clear(); sel.time.clear(); sel.players = null;
+  sel.genre.clear(); sel.sub.clear(); sel.diff.clear(); sel.time.clear(); sel.players = null; sel.room = null; sel.cell = null;
   sortKey = "name"; query = ""; document.getElementById("search").value = "";
   update();
 };
 
 fetch(SHEET_CSV_URL || "data.csv", { cache: "no-store" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-  .then(t => {
-    games = toGames(parseCSV(t)); update();
-    if (new URLSearchParams(location.search).get("view") === "shelf") setView("shelf", false);
-  })
+  .then(t => { games = toGames(parseCSV(t)); update(); })
   .catch(() => {
     document.getElementById("list").innerHTML =
       '<div class="msg">게임 목록을 불러오지 못했어요.<br>인터넷 연결이나 시트 주소를 확인해 주세요.</div>';
