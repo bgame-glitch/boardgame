@@ -4,40 +4,18 @@
     "dbId": "412730",
     "webUrl": "https://www.daangn.com/kr/group/xgfk9uzqfji2/"
   },
-  "fetchedAt": "2026-12-03T01:49:11.475Z",
+  "fetchedAt": "2026-12-05T00:53:19.714Z",
   "meetups": [
     {
-      "id": "306916734",
-      "name": "[파티]놀러오실분~~",
-      "image": null,
-      "groupOnly": false,
-      "status": "OPENED",
-      "current": 5,
-      "max": 15,
-      "meetAt": "2026-12-03T10:30:00Z",
-      "place": {
-        "name": "아지트",
-        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
-        "lat": 35.69912080811048,
-        "lon": 128.45997657891212
-      },
-      "guests": []
-    },
-    {
-      "id": "306916756",
-      "name": "[파티]불금인데 같이 놀아요~~",
+      "id": "306992904",
+      "name": "중급 전략 하실분?",
       "image": null,
       "groupOnly": false,
       "status": "OPENED",
       "current": 1,
-      "max": 15,
-      "meetAt": "2026-12-04T10:30:00Z",
-      "place": {
-        "name": "아지트",
-        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
-        "lat": 35.69908298956891,
-        "lon": 128.45996966250289
-      },
+      "max": 4,
+      "meetAt": "2026-12-06T04:00:00Z",
+      "place": null,
       "guests": []
     },
     {
