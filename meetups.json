@@ -4,27 +4,15 @@
     "dbId": "412730",
     "webUrl": "https://www.daangn.com/kr/group/xgfk9uzqfji2/"
   },
-  "fetchedAt": "2026-12-05T00:53:19.714Z",
+  "fetchedAt": "2026-12-07T00:38:13.925Z",
   "meetups": [
-    {
-      "id": "306992904",
-      "name": "중급 전략 하실분?",
-      "image": null,
-      "groupOnly": false,
-      "status": "OPENED",
-      "current": 1,
-      "max": 4,
-      "meetAt": "2026-12-06T04:00:00Z",
-      "place": null,
-      "guests": []
-    },
     {
       "id": "306957468",
       "name": "[초급]인원보고 겜 정해요~",
       "image": null,
       "groupOnly": true,
       "status": "OPENED",
-      "current": 1,
+      "current": 5,
       "max": 8,
       "meetAt": "2026-12-07T10:30:00Z",
       "place": {
@@ -40,8 +28,8 @@
       "name": "[머더]늑대인간 마을의 축제",
       "image": "https://img.kr.gcp-karroter.net/community/community/20261130/4e6145c8-26d0-4d22-9e29-2fa4fd2c9e28.jpeg?service=community",
       "groupOnly": true,
-      "status": "OPENED",
-      "current": 7,
+      "status": "FULLY_RECRUITED",
+      "current": 8,
       "max": 8,
       "meetAt": "2026-12-08T10:00:00Z",
       "place": {
@@ -49,6 +37,23 @@
         "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
         "lat": 35.69912696797421,
         "lon": 128.45998659021507
+      },
+      "guests": []
+    },
+    {
+      "id": "307000780",
+      "name": "[협력추리]탁상탐정단 진홍의골동품",
+      "image": "https://img.kr.gcp-karroter.net/community/community/20261205/98eed2b5-ab19-442e-939b-bc56c0b111ec.jpeg?service=community",
+      "groupOnly": false,
+      "status": "OPENED",
+      "current": 1,
+      "max": 4,
+      "meetAt": "2026-12-09T10:30:00Z",
+      "place": {
+        "name": "아지트",
+        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
+        "lat": 35.69913893409557,
+        "lon": 128.45994341927292
       },
       "guests": []
     },
