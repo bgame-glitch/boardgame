@@ -102,7 +102,11 @@
   }
   .chip.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
   main { padding: 12px 16px 40px; }
-  #count { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  #count { font-size: 13px; color: var(--muted); }
+  .countbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .pick-btn { border: none; border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 13px; font-weight: 700; background: #f4b740; color: #3a2a00; cursor: pointer; white-space: nowrap; }
+  .pick-head { text-align: center; font-size: 13px; color: var(--muted); margin: 2px 0 6px; }
+  .pick-again { display: block; margin: 0 auto 10px; }
   .game {
     display: flex; gap: 12px; align-items: flex-start;
     background: var(--card); border: 1px solid var(--line); border-radius: 12px;
@@ -236,7 +240,7 @@
   <div class="group"><div class="label">정렬</div><div class="chips" id="f-sort"></div></div>
 </section>
 <main>
-  <div id="count"></div>
+  <div class="countbar"><div id="count"></div><button id="pick" class="pick-btn">🎲 오늘 뭐 하지?</button></div>
   <div id="list"><div class="msg">불러오는 중…</div></div>
 </main>
 
@@ -433,10 +437,33 @@ function setImage(box, url) {
   img.onerror = () => { box.textContent = "🎲"; }; // 이미지가 깨지면 기본 아이콘으로
 }
 
+let lastRes = [];
+// 🎲 지금 걸린 필터 안에서 게임 하나를 골라 상세 화면으로 보여줘요
+//  - 같은 게임을 여러 명이 갖고 있어도 한 번만 셈 (이름 기준)
+//  - 인원을 골랐으면 그 인원이 베스트인 게임이 3배 잘 나옴
+//  - 최근에 나온 게임(최대 5개)은 다시 안 나옴
+let recentPicks = [];
+function pickRandom() {
+  const groups = new Map();
+  lastRes.forEach(x => { if (!groups.has(x.name)) groups.set(x.name, []); groups.get(x.name).push(x); });
+  const names = [...groups.keys()];
+  if (!names.length) return;
+  const keep = Math.min(5, names.length - 1);
+  recentPicks = recentPicks.slice(-keep);
+  let pool = names.filter(n => !recentPicks.includes(n));
+  if (!pool.length) pool = names;
+  const weight = n => groups.get(n).some(isBest) ? 3 : 1;
+  let r = Math.random() * pool.reduce((t, n) => t + weight(n), 0);
+  const name = pool.find(n => (r -= weight(n)) < 0) || pool[pool.length - 1];
+  recentPicks.push(name);
+  const copies = groups.get(name);
+  openSheet(copies[Math.floor(Math.random() * copies.length)], names.length);
+}
+
 function renderList() {
   const list = document.getElementById("list");
   // 인원을 고르면 그 인원이 베스트인 게임을 맨 위로, 그 안에서는 고른 정렬 순서대로
-  const res = games.filter(matches).sort((a, b) =>
+  const res = lastRes = games.filter(matches).sort((a, b) =>
     (sel.players !== null && bestFirst ? isBest(b) - isBest(a) : 0) || SORTS[sortKey].fn(a, b));
   const bestCount = sel.players !== null && bestFirst ? res.filter(isBest).length : 0;
   const where = sel.room ? `📍 ${sel.room}${sel.cell ? " " + (sel.cell === "top" ? "책장 위" : sel.cell) : ""} · ` : "";
@@ -611,9 +638,10 @@ function shelfMap(loc) {
 const sheetBg = document.getElementById("sheet-bg");
 const sheet = document.getElementById("sheet");
 
-function openSheet(x) {
+function openSheet(x, picked) { // picked: 🎲 추천으로 열었을 때 후보 게임 수
   sheet.innerHTML = `
     <button class="close" aria-label="닫기">×</button>
+    ${picked ? `<div class="pick-head">🎲 오늘의 추천 · 조건에 맞는 ${picked}개 중에서</div><button class="pick-btn pick-again">🎲 다시 뽑기</button>` : ""}
     <div class="big">🎲</div>
     <h2></h2>
     <div class="rating"></div>
@@ -669,6 +697,7 @@ function openSheet(x) {
   }
 
   sheet.querySelector(".close").onclick = closeSheet;
+  if (picked) sheet.querySelector(".pick-again").onclick = pickRandom;
   // 휴대폰 뒤로가기가 사이트를 닫지 않고 상세 보기만 닫도록 주소에 #game 을 붙여 기록을 쌓는다.
   // (카카오톡 등 앱 안 브라우저는 pushState 기록을 무시하는 경우가 있어 해시 이동을 쓴다)
   if (location.hash !== "#game") location.hash = "game";
@@ -730,6 +759,7 @@ window.addEventListener("scroll", () => {
   barEl.classList.toggle("stuck", barEl.getBoundingClientRect().top <= 0 && window.scrollY > 0);
 }, { passive: true });
 
+document.getElementById("pick").onclick = pickRandom;
 document.getElementById("search").addEventListener("input", e => {
   query = norm(e.target.value); renderList();
 });
