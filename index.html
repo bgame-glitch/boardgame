@@ -275,6 +275,7 @@ const SORTS = {
   diffDesc: { label: "어려운 순",   fn: (a, b) => (diffValue(b) ?? -1) - (diffValue(a) ?? -1) || byName(a, b) },
 };
 let sortKey = "name";
+let bestFirst = true; // 베스트 인원 먼저 보기 (기본 켜짐, 칩으로 끄기)
 
 // 따옴표·쉼표를 처리하는 간단한 CSV 파서
 function parseCSV(text) {
@@ -384,6 +385,10 @@ function renderFilters() {
   const so = document.getElementById("f-sort"); so.innerHTML = "";
   Object.entries(SORTS).forEach(([k, v]) =>
     so.appendChild(chip(v.label, sortKey === k, () => { sortKey = k; update(); })));
+  if (sel.players !== null) {
+    const b = chip("🏆 베스트 먼저", bestFirst, () => { bestFirst = !bestFirst; update(); });
+    b.classList.add("best-toggle"); so.prepend(b);
+  }
 }
 
 function subOptions() {
@@ -432,8 +437,8 @@ function renderList() {
   const list = document.getElementById("list");
   // 인원을 고르면 그 인원이 베스트인 게임을 맨 위로, 그 안에서는 고른 정렬 순서대로
   const res = games.filter(matches).sort((a, b) =>
-    (sel.players !== null ? isBest(b) - isBest(a) : 0) || SORTS[sortKey].fn(a, b));
-  const bestCount = sel.players !== null ? res.filter(isBest).length : 0;
+    (sel.players !== null && bestFirst ? isBest(b) - isBest(a) : 0) || SORTS[sortKey].fn(a, b));
+  const bestCount = sel.players !== null && bestFirst ? res.filter(isBest).length : 0;
   const where = sel.room ? `📍 ${sel.room}${sel.cell ? " " + (sel.cell === "top" ? "책장 위" : sel.cell) : ""} · ` : "";
   document.getElementById("count").textContent = where + `게임 ${res.length}개` +(bestCount ? ` · 🏆 베스트 ${bestCount}개 먼저` : "");
   if (!res.length) { list.innerHTML = '<div class="empty">조건에 맞는 게임이 없어요</div>'; return; }
@@ -731,7 +736,7 @@ document.getElementById("search").addEventListener("input", e => {
 
 document.getElementById("reset").onclick = () => {
   sel.genre.clear(); sel.sub.clear(); sel.diff.clear(); sel.time.clear(); sel.players = null; sel.room = null; sel.cell = null;
-  sortKey = "name"; query = ""; document.getElementById("search").value = "";
+  sortKey = "name"; bestFirst = true; query = ""; document.getElementById("search").value = "";
   update();
 };
 
