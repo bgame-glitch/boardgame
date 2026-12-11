@@ -4,42 +4,8 @@
     "dbId": "412730",
     "webUrl": "https://www.daangn.com/kr/group/xgfk9uzqfji2/"
   },
-  "fetchedAt": "2026-12-09T00:52:40.802Z",
+  "fetchedAt": "2026-12-11T00:59:05.346Z",
   "meetups": [
-    {
-      "id": "307000780",
-      "name": "[협력추리]탁상탐정단 진홍의골동품",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261205/98eed2b5-ab19-442e-939b-bc56c0b111ec.jpeg?service=community",
-      "groupOnly": false,
-      "status": "OPENED",
-      "current": 1,
-      "max": 4,
-      "meetAt": "2026-12-09T10:30:00Z",
-      "place": {
-        "name": "아지트",
-        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
-        "lat": 35.69913893409557,
-        "lon": 128.45994341927292
-      },
-      "guests": []
-    },
-    {
-      "id": "307044768",
-      "name": "[파티]가벼운 카드게임 사사끼및 쉬운게임",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261208/ab67ec61-6879-4513-a00c-81761f8d6659.jpeg?service=community",
-      "groupOnly": false,
-      "status": "OPENED",
-      "current": 3,
-      "max": 4,
-      "meetAt": "2026-12-09T11:00:00Z",
-      "place": {
-        "name": "아지트",
-        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
-        "lat": 35.69909097232694,
-        "lon": 128.45995678374584
-      },
-      "guests": []
-    },
     {
       "id": "306948803",
       "name": "[머더]0716",
@@ -58,19 +24,53 @@
       "guests": []
     },
     {
-      "id": "306926181",
-      "name": "(머더)숨겨진이야기H하실분",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261201/c6af212b-e320-4ff9-84df-3e3de4aab74c.jpeg?service=community",
-      "groupOnly": false,
+      "id": "307074066",
+      "name": "[초중급]일단 드루와~게임은 의논해서 정합시다~",
+      "image": "https://img.kr.gcp-karroter.net/community/community/20261209/7cbfa71d-8ac0-4ab1-9a5c-e9d0dfc60dc5.png?service=community",
+      "groupOnly": true,
+      "status": "OPENED",
+      "current": 1,
+      "max": 4,
+      "meetAt": "2026-12-14T11:00:00Z",
+      "place": {
+        "name": "쏭지트",
+        "address": "대구광역시 달성군 유가읍 테크노북로9길 16",
+        "lat": 35.693045702328135,
+        "lon": 128.46481776079094
+      },
+      "guests": []
+    },
+    {
+      "id": "307074249",
+      "name": "[초중급]오늘은 무슨겜을 할까요~",
+      "image": "https://img.kr.gcp-karroter.net/community/community/20261209/d5f568c6-b9ae-483c-86eb-e8cd32c6f1d7.png?service=community",
+      "groupOnly": true,
+      "status": "FULLY_RECRUITED",
+      "current": 4,
+      "max": 4,
+      "meetAt": "2026-12-15T11:00:00Z",
+      "place": {
+        "name": "쏭지트",
+        "address": "대구광역시 달성군 유가읍 테크노북로9길 16",
+        "lat": 35.693045702328135,
+        "lon": 128.46481776079094
+      },
+      "guests": []
+    },
+    {
+      "id": "307078461",
+      "name": "[추리협동]탁상탐정단 진홍의골동품",
+      "image": "https://img.kr.gcp-karroter.net/community/community/20261210/d6f113b5-86c2-47b5-aae4-1dab859b377b.jpeg?service=community",
+      "groupOnly": true,
       "status": "OPENED",
       "current": 2,
-      "max": 4,
-      "meetAt": "2026-12-18T10:30:00Z",
+      "max": 3,
+      "meetAt": "2026-12-16T10:30:00Z",
       "place": {
         "name": "아지트",
         "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
-        "lat": 35.69909298624725,
-        "lon": 128.45994183079904
+        "lat": 35.699082112869846,
+        "lon": 128.46000348253222
       },
       "guests": []
     }
