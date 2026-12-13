@@ -4,25 +4,8 @@
     "dbId": "412730",
     "webUrl": "https://www.daangn.com/kr/group/xgfk9uzqfji2/"
   },
-  "fetchedAt": "2026-12-11T00:59:05.346Z",
+  "fetchedAt": "2026-12-13T01:11:12.179Z",
   "meetups": [
-    {
-      "id": "306948803",
-      "name": "[머더]0716",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261202/85ff3ae9-87a7-4ad4-98d4-e8298ccbfb90.jpeg?service=community",
-      "groupOnly": true,
-      "status": "FULLY_RECRUITED",
-      "current": 4,
-      "max": 4,
-      "meetAt": "2026-12-11T10:00:00Z",
-      "place": {
-        "name": "아지트",
-        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
-        "lat": 35.69912193588114,
-        "lon": 128.45993102070622
-      },
-      "guests": []
-    },
     {
       "id": "307074066",
       "name": "[초중급]일단 드루와~게임은 의논해서 정합시다~",
@@ -71,6 +54,40 @@
         "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
         "lat": 35.699082112869846,
         "lon": 128.46000348253222
+      },
+      "guests": []
+    },
+    {
+      "id": "307115241",
+      "name": "마작 하는법 0부터 알려드려요. 시간 협의가능",
+      "image": null,
+      "groupOnly": false,
+      "status": "FULLY_RECRUITED",
+      "current": 4,
+      "max": 4,
+      "meetAt": "2026-12-17T10:00:00Z",
+      "place": {
+        "name": "엘리시아",
+        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
+        "lat": 35.6991249656192,
+        "lon": 128.459958325324
+      },
+      "guests": []
+    },
+    {
+      "id": "306926181",
+      "name": "(머더)숨겨진이야기H하실분",
+      "image": "https://img.kr.gcp-karroter.net/community/community/20261201/c6af212b-e320-4ff9-84df-3e3de4aab74c.jpeg?service=community",
+      "groupOnly": false,
+      "status": "OPENED",
+      "current": 2,
+      "max": 4,
+      "meetAt": "2026-12-18T10:30:00Z",
+      "place": {
+        "name": "아지트",
+        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
+        "lat": 35.69909298624725,
+        "lon": 128.45994183079904
       },
       "guests": []
     }
