@@ -4,22 +4,22 @@
     "dbId": "412730",
     "webUrl": "https://www.daangn.com/kr/group/xgfk9uzqfji2/"
   },
-  "fetchedAt": "2026-12-13T01:11:12.179Z",
+  "fetchedAt": "2026-12-15T01:02:40.302Z",
   "meetups": [
     {
-      "id": "307074066",
-      "name": "[초중급]일단 드루와~게임은 의논해서 정합시다~",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261209/7cbfa71d-8ac0-4ab1-9a5c-e9d0dfc60dc5.png?service=community",
-      "groupOnly": true,
-      "status": "OPENED",
-      "current": 1,
-      "max": 4,
-      "meetAt": "2026-12-14T11:00:00Z",
+      "id": "307157229",
+      "name": "글룸 헤이븐하는날",
+      "image": "https://img.kr.gcp-karroter.net/community/community/20261214/3a8c9d82-5dea-4c5e-b7a5-3f82dfc608e6.jpeg?service=community",
+      "groupOnly": false,
+      "status": "FULLY_RECRUITED",
+      "current": 2,
+      "max": 2,
+      "meetAt": "2026-12-15T10:00:00Z",
       "place": {
-        "name": "쏭지트",
-        "address": "대구광역시 달성군 유가읍 테크노북로9길 16",
-        "lat": 35.693045702328135,
-        "lon": 128.46481776079094
+        "name": "엘리시아",
+        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
+        "lat": 35.6991249656192,
+        "lon": 128.459958325324
       },
       "guests": []
     },
@@ -45,8 +45,8 @@
       "name": "[추리협동]탁상탐정단 진홍의골동품",
       "image": "https://img.kr.gcp-karroter.net/community/community/20261210/d6f113b5-86c2-47b5-aae4-1dab859b377b.jpeg?service=community",
       "groupOnly": true,
-      "status": "OPENED",
-      "current": 2,
+      "status": "FULLY_RECRUITED",
+      "current": 3,
       "max": 3,
       "meetAt": "2026-12-16T10:30:00Z",
       "place": {
@@ -63,8 +63,8 @@
       "image": null,
       "groupOnly": false,
       "status": "FULLY_RECRUITED",
-      "current": 4,
-      "max": 4,
+      "current": 5,
+      "max": 5,
       "meetAt": "2026-12-17T10:00:00Z",
       "place": {
         "name": "엘리시아",
@@ -80,7 +80,7 @@
       "image": "https://img.kr.gcp-karroter.net/community/community/20261201/c6af212b-e320-4ff9-84df-3e3de4aab74c.jpeg?service=community",
       "groupOnly": false,
       "status": "OPENED",
-      "current": 2,
+      "current": 3,
       "max": 4,
       "meetAt": "2026-12-18T10:30:00Z",
       "place": {
