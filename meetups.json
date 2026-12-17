@@ -4,67 +4,16 @@
     "dbId": "412730",
     "webUrl": "https://www.daangn.com/kr/group/xgfk9uzqfji2/"
   },
-  "fetchedAt": "2026-12-15T01:02:40.302Z",
+  "fetchedAt": "2026-12-17T03:53:44.030Z",
   "meetups": [
-    {
-      "id": "307157229",
-      "name": "글룸 헤이븐하는날",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261214/3a8c9d82-5dea-4c5e-b7a5-3f82dfc608e6.jpeg?service=community",
-      "groupOnly": false,
-      "status": "FULLY_RECRUITED",
-      "current": 2,
-      "max": 2,
-      "meetAt": "2026-12-15T10:00:00Z",
-      "place": {
-        "name": "엘리시아",
-        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
-        "lat": 35.6991249656192,
-        "lon": 128.459958325324
-      },
-      "guests": []
-    },
-    {
-      "id": "307074249",
-      "name": "[초중급]오늘은 무슨겜을 할까요~",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261209/d5f568c6-b9ae-483c-86eb-e8cd32c6f1d7.png?service=community",
-      "groupOnly": true,
-      "status": "FULLY_RECRUITED",
-      "current": 4,
-      "max": 4,
-      "meetAt": "2026-12-15T11:00:00Z",
-      "place": {
-        "name": "쏭지트",
-        "address": "대구광역시 달성군 유가읍 테크노북로9길 16",
-        "lat": 35.693045702328135,
-        "lon": 128.46481776079094
-      },
-      "guests": []
-    },
-    {
-      "id": "307078461",
-      "name": "[추리협동]탁상탐정단 진홍의골동품",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261210/d6f113b5-86c2-47b5-aae4-1dab859b377b.jpeg?service=community",
-      "groupOnly": true,
-      "status": "FULLY_RECRUITED",
-      "current": 3,
-      "max": 3,
-      "meetAt": "2026-12-16T10:30:00Z",
-      "place": {
-        "name": "아지트",
-        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
-        "lat": 35.699082112869846,
-        "lon": 128.46000348253222
-      },
-      "guests": []
-    },
     {
       "id": "307115241",
       "name": "마작 하는법 0부터 알려드려요. 시간 협의가능",
       "image": null,
       "groupOnly": false,
-      "status": "FULLY_RECRUITED",
+      "status": "OPENED",
       "current": 5,
-      "max": 5,
+      "max": 8,
       "meetAt": "2026-12-17T10:00:00Z",
       "place": {
         "name": "엘리시아",
@@ -88,6 +37,57 @@
         "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
         "lat": 35.69909298624725,
         "lon": 128.45994183079904
+      },
+      "guests": []
+    },
+    {
+      "id": "307166352",
+      "name": "연말 아지트에서 파티~",
+      "image": "https://img.kr.gcp-karroter.net/community/community/20261215/afa21eb4-b3c6-47de-a151-0cdf784de14a.jpeg?service=community",
+      "groupOnly": false,
+      "status": "OPENED",
+      "current": 10,
+      "max": 40,
+      "meetAt": "2026-12-19T07:00:00Z",
+      "place": {
+        "name": "아지트",
+        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
+        "lat": 35.699115643563545,
+        "lon": 128.45997543545286
+      },
+      "guests": []
+    },
+    {
+      "id": "307182130",
+      "name": "파티, 중급이하 전략 하실분",
+      "image": null,
+      "groupOnly": false,
+      "status": "OPENED",
+      "current": 4,
+      "max": 8,
+      "meetAt": "2026-12-21T09:00:00Z",
+      "place": {
+        "name": "아지트",
+        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
+        "lat": 35.6991065327813,
+        "lon": 128.45991452901717
+      },
+      "guests": []
+    },
+    {
+      "id": "307060749",
+      "name": "[초중급]전략+파티 섞어서",
+      "image": null,
+      "groupOnly": true,
+      "status": "OPENED",
+      "current": 1,
+      "max": 4,
+      "meetAt": "2026-12-22T02:00:00Z",
+      "place": {
+        "name": "아지트",
+        "address": "",
+        "lat": 35.699065659429394,
+        "lon": 128.45997329470697
       },
       "guests": []
     }
