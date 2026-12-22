@@ -226,7 +226,7 @@
   <a href="schedule.html">모임 일정</a>
 </nav>
 <div class="bar" id="bar">
-  <input id="search" type="search" placeholder="게임 이름·장르 검색" autocomplete="off">
+  <input id="search" type="search" placeholder="게임 이름·장르·주인 검색" autocomplete="off">
   <button id="ftoggle" aria-controls="filters" aria-expanded="true">필터 <span id="fcount">▲</span><span class="badge" id="fbadge"></span></button>
 </div>
 <section id="filters">
@@ -307,7 +307,7 @@ const diffBucket = v => v < 2 ? 1 : v < 3 ? 2 : 3;
 const diffValue = x => x.blDiff ?? (x.diff ? x.diff + 0.5 : null);
 
 // 주인 표시 끄기: true로 바꾸면 상세 화면의 주인 칸과 주인 이름 검색이 다시 켜져요 (data.csv의 주인 칸은 그대로 보관)
-const SHOW_OWNER = false;
+const SHOW_OWNER = true;
 
 // 시트 열 순서: 이름, 장르, 세부장르, 최소인원, 최대인원, 난이도(1~3), 위치, 평점, 이미지, 시간(분), 보드라이프번호, 보드라이프난이도, 베스트인원, 주인, 확장
 function toGames(rows) {
