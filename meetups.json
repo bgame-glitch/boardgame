@@ -4,39 +4,51 @@
     "dbId": "412730",
     "webUrl": "https://www.daangn.com/kr/group/xgfk9uzqfji2/"
   },
-  "fetchedAt": "2026-12-21T03:06:18.216Z",
+  "fetchedAt": "2026-12-23T03:59:46.511Z",
   "meetups": [
     {
-      "id": "307182130",
-      "name": "파티, 중급이하 전략 하실분",
-      "image": null,
+      "id": "307291244",
+      "name": "글룸 데이즈",
+      "image": "https://img.kr.gcp-karroter.net/community/community/20261223/83e001d7-1928-470a-9b6e-99cd9efb06bd.jpeg?service=community",
       "groupOnly": false,
       "status": "FULLY_RECRUITED",
-      "current": 8,
-      "max": 8,
-      "meetAt": "2026-12-21T09:00:00Z",
+      "current": 2,
+      "max": 2,
+      "meetAt": "2026-12-23T10:10:00Z",
       "place": {
-        "name": "아지트",
+        "name": "엘리시아",
         "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
-        "lat": 35.6991065327813,
-        "lon": 128.45991452901717
+        "lat": 35.6991249656192,
+        "lon": 128.459958325324
       },
       "guests": []
     },
     {
-      "id": "307060749",
-      "name": "[초중급]전략+파티 섞어서",
+      "id": "307257417",
+      "name": "보겜하다 듄ㄱ? 코스트코 갔다 듄ㄱ? 일단 붙으시오~",
       "image": null,
       "groupOnly": true,
       "status": "OPENED",
-      "current": 3,
-      "max": 4,
-      "meetAt": "2026-12-22T02:00:00Z",
+      "current": 2,
+      "max": 6,
+      "meetAt": "2026-12-27T03:00:00Z",
+      "place": null,
+      "guests": []
+    },
+    {
+      "id": "307280629",
+      "name": "루트 하는날",
+      "image": "https://img.kr.gcp-karroter.net/community/community/20261222/45e094fd-7d4c-4e8e-b61d-afc6877af669.jpeg?service=community",
+      "groupOnly": false,
+      "status": "FULLY_RECRUITED",
+      "current": 5,
+      "max": 5,
+      "meetAt": "2026-12-28T09:00:00Z",
       "place": {
-        "name": "아지트",
-        "address": "",
-        "lat": 35.699065659429394,
-        "lon": 128.45997329470697
+        "name": "엘리시아",
+        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
+        "lat": 35.6991249656192,
+        "lon": 128.459958325324
       },
       "guests": []
     }
