@@ -4,23 +4,18 @@
     "dbId": "412730",
     "webUrl": "https://www.daangn.com/kr/group/xgfk9uzqfji2/"
   },
-  "fetchedAt": "2026-12-23T03:59:46.511Z",
+  "fetchedAt": "2026-12-25T03:51:43.030Z",
   "meetups": [
     {
-      "id": "307291244",
-      "name": "글룸 데이즈",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261223/83e001d7-1928-470a-9b6e-99cd9efb06bd.jpeg?service=community",
+      "id": "307321705",
+      "name": "전략 데이즈",
+      "image": "https://img.kr.gcp-karroter.net/community/community/20261224/e34d57a2-420b-4e71-90ec-ec53bf30b791.jpeg?service=community",
       "groupOnly": false,
-      "status": "FULLY_RECRUITED",
+      "status": "OPENED",
       "current": 2,
-      "max": 2,
-      "meetAt": "2026-12-23T10:10:00Z",
-      "place": {
-        "name": "엘리시아",
-        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
-        "lat": 35.6991249656192,
-        "lon": 128.459958325324
-      },
+      "max": 4,
+      "meetAt": "2026-12-25T05:00:00Z",
+      "place": null,
       "guests": []
     },
     {
