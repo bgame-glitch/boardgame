@@ -4,39 +4,15 @@
     "dbId": "412730",
     "webUrl": "https://www.daangn.com/kr/group/xgfk9uzqfji2/"
   },
-  "fetchedAt": "2026-12-25T03:51:43.030Z",
+  "fetchedAt": "2026-12-27T03:24:41.061Z",
   "meetups": [
     {
-      "id": "307321705",
-      "name": "전략 데이즈",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261224/e34d57a2-420b-4e71-90ec-ec53bf30b791.jpeg?service=community",
-      "groupOnly": false,
-      "status": "OPENED",
-      "current": 2,
-      "max": 4,
-      "meetAt": "2026-12-25T05:00:00Z",
-      "place": null,
-      "guests": []
-    },
-    {
-      "id": "307257417",
-      "name": "보겜하다 듄ㄱ? 코스트코 갔다 듄ㄱ? 일단 붙으시오~",
-      "image": null,
-      "groupOnly": true,
-      "status": "OPENED",
-      "current": 2,
-      "max": 6,
-      "meetAt": "2026-12-27T03:00:00Z",
-      "place": null,
-      "guests": []
-    },
-    {
       "id": "307280629",
-      "name": "루트 하는날",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261222/45e094fd-7d4c-4e8e-b61d-afc6877af669.jpeg?service=community",
+      "name": "듄.앙크 하는날",
+      "image": "https://img.kr.gcp-karroter.net/community/community/20261226/0193a040-2ad6-4bc3-8aad-135a8ab5911b.jpeg?service=community",
       "groupOnly": false,
-      "status": "FULLY_RECRUITED",
-      "current": 5,
+      "status": "OPENED",
+      "current": 4,
       "max": 5,
       "meetAt": "2026-12-28T09:00:00Z",
       "place": {
