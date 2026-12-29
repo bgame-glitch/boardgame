@@ -4,17 +4,46 @@
     "dbId": "412730",
     "webUrl": "https://www.daangn.com/kr/group/xgfk9uzqfji2/"
   },
-  "fetchedAt": "2026-12-27T03:24:41.061Z",
+  "fetchedAt": "2026-12-29T05:16:29.764Z",
   "meetups": [
     {
-      "id": "307280629",
-      "name": "듄.앙크 하는날",
-      "image": "https://img.kr.gcp-karroter.net/community/community/20261226/0193a040-2ad6-4bc3-8aad-135a8ab5911b.jpeg?service=community",
+      "id": "307358385",
+      "name": "[머더]흰 까마귀, 붉게 물들다 150분",
+      "image": null,
       "groupOnly": false,
       "status": "OPENED",
+      "current": 5,
+      "max": 7,
+      "meetAt": "2026-12-29T10:00:00Z",
+      "place": null,
+      "guests": []
+    },
+    {
+      "id": "307354809",
+      "name": "[협력추리]탁상탐정단",
+      "image": "https://img.kr.gcp-karroter.net/community/community/20261227/3dd68d69-850c-4e89-a41c-e777d29454d4.jpeg?service=community",
+      "groupOnly": false,
+      "status": "FULLY_RECRUITED",
+      "current": 9,
+      "max": 9,
+      "meetAt": "2026-12-30T10:30:00Z",
+      "place": {
+        "name": "아지트",
+        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
+        "lat": 35.69908309502922,
+        "lon": 128.4599662196424
+      },
+      "guests": []
+    },
+    {
+      "id": "307358449",
+      "name": "[초중급] 2027년 함께 맞이하실 분~",
+      "image": null,
+      "groupOnly": true,
+      "status": "OPENED",
       "current": 4,
-      "max": 5,
-      "meetAt": "2026-12-28T09:00:00Z",
+      "max": 10,
+      "meetAt": "2026-12-31T10:00:00Z",
       "place": {
         "name": "엘리시아",
         "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
