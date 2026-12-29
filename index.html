@@ -781,5 +781,8 @@ fetch(SHEET_CSV_URL || "data.csv", { cache: "no-store" })
       '<div class="msg">게임 목록을 불러오지 못했어요.<br>인터넷 연결이나 시트 주소를 확인해 주세요.</div>';
   });
 </script>
+<!-- 앱 안에서 수정하기: 수정용 링크로 연 사람만 버튼이 보여요. 게임 목록의 원본은 구글 시트이고 data.csv 는 예비 목록 -->
+<script>const EDIT_API = "https://script.google.com/macros/s/AKfycbxa0ZLhvIHEr2nc6rxAM2_tdO80Li0E0vmai67IpDCq1URMer8mjaVAhpkTnnUG5zH3/exec";</script>
+<script src="edit.js"></script>
 </body>
 </html>
