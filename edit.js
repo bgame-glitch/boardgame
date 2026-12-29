@@ -26,22 +26,109 @@
     .ed .shelf-top, .ed .cell { cursor:pointer; }
     .ed .cell.old { box-shadow:0 0 0 2px var(--loc) inset; }
     .ed .now { color:var(--loc); font-weight:700; }
+    .loc.tap { display:inline-block; border:1px solid var(--line); border-radius:10px; padding:7px 12px; background:var(--bg); cursor:pointer; }
+    #ed-busy { position:fixed; bottom:calc(14px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); z-index:30; background:#f4b740; color:#3a2a00; padding:8px 16px; border-radius:999px; font-size:13px; font-weight:700; white-space:nowrap; }
+    #ed-toast button { margin-left:12px; border:1px solid currentColor; background:none; color:inherit; border-radius:8px; padding:5px 10px; font:inherit; cursor:pointer; }
     #ed-toast { position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:30; background:var(--accent); color:var(--accent-text); padding:11px 18px; border-radius:12px; font-size:14px; font-weight:600; white-space:nowrap; }
   </style>`);
 
-  function toast(t) {
+  function toast(t, undo) {
     document.getElementById("ed-toast")?.remove();
     const d = document.createElement("div"); d.id = "ed-toast"; d.setAttribute("role", "status"); d.textContent = t;
-    document.body.appendChild(d); setTimeout(() => d.remove(), 2500);
+    if (undo) {
+      const b = document.createElement("button"); b.textContent = "되돌리기";
+      b.onclick = () => { d.remove(); undo(); }; d.appendChild(b);
+    }
+    document.body.appendChild(d); setTimeout(() => d.remove(), undo ? 6000 : 2500);
   }
   const keyOf = x => ({ name: x.name, loc: x.loc, blId: x.blId, best: x.best, owner: x.owner, exp: x.exp });
   const same = (a, b) => JSON.stringify(keyOf(a)) === JSON.stringify(keyOf(b));
-  function applyRows(rows) { games = toGames(rows); update(); }
-  async function call(body) {
-    // text/plain 으로 보내야 구글 쪽에서 막히지 않아요
-    const r = await fetch(EDIT_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ editKey: getKey(), ...body }) });
+  let moving = [];  // 화면에는 이미 옮겼지만 시트에는 아직 저장 중인 이동들
+  let writes = 0;   // 저장을 한 번이라도 했는지 (처음 불러오던 옛 목록이 늦게 와서 덮는 것 막기)
+  let queue = Promise.resolve();
+  function applyRows(rows) {
+    games = toGames(rows);
+    moving.forEach(m => { const g = games.find(g => same(g, m.from)); if (g) g.loc = m.loc; });
+    update();
+  }
+  async function request(body) {
+    // text/plain 으로 보내야 구글 쪽에서 막히지 않아요. keepalive = 화면을 닫아도 보내던 건 마저 보내기
+    const r = await fetch(EDIT_API, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ editKey: getKey(), ...body }) });
     if (!r.ok) throw new Error(r.status);
     return r.json();
+  }
+  // 저장은 누른 순서대로 하나씩 보내요
+  function call(body) {
+    if (body.action !== "check") writes++;
+    const p = queue.then(() => request(body));
+    queue = p.catch(() => {});
+    return p;
+  }
+  function busy() {
+    let d = document.getElementById("ed-busy");
+    if (!moving.length) { d?.remove(); return; }
+    if (!d) { d = document.createElement("div"); d.id = "ed-busy"; document.body.appendChild(d); }
+    d.textContent = `저장 중 ${moving.length}개… 닫지 마세요`;
+  }
+  window.addEventListener("beforeunload", e => { if (moving.length) e.preventDefault(); });
+
+  // 화면에서는 바로 옮기고, 저장은 뒤에서 해요. 실패하면 원래 자리로 돌려놓고 알려줘요
+  async function move(x, loc, isUndo) {
+    const from = keyOf(x), m = { from, loc };
+    if (loc === from.loc) return;
+    const now = games.find(g => same(g, from));
+    if (!now) { toast(MSG.changed); return; }
+    moving.push(m); now.loc = loc; update(); busy();
+    const to = { ...from, loc };
+    toast(isUndo ? `${loc}(으)로 되돌렸어요` : `${loc}(으)로 옮겼어요`, isUndo || !from.loc ? null : () => move(to, from.loc, true));
+    let r = null;
+    try { r = await call({ action: "save", key: from, changes: { loc } }); } catch {}
+    moving.splice(moving.indexOf(m), 1); busy();
+    if (r && r.rows) applyRows(r.rows);
+    if (r && r.ok) return;
+    if (r && r.error === "link") setKey("");
+    if (!r || !r.rows) {
+      // 저장됐는지 알 수 없으니 시트를 다시 읽고, 그것도 안 되면 화면만 원래대로
+      const again = await fetch(EDIT_API).then(v => v.json()).catch(() => null);
+      if (again && again.ok) applyRows(again.rows);
+      else { const g = games.find(g => same(g, to)); if (g) g.loc = from.loc; update(); }
+      if (games.some(g => same(g, to))) return;
+    }
+    toast(`${from.name}: ${(r && MSG[r.error]) || "못 옮겼어요. 다시 해주세요."}`);
+  }
+
+  // 목록의 📍 위치를 누르면 바로 옮기기
+  const baseCard = makeCard;
+  makeCard = (x, showBest) => {
+    const el = baseCard(x, showBest);
+    if (getKey()) {
+      const l = el.querySelector(".loc");
+      l.classList.add("tap"); l.setAttribute("role", "button"); l.tabIndex = 0; l.append(" ▾");
+      l.onclick = e => { e.stopPropagation(); quickMove(x); };
+      l.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); l.click(); } };
+    }
+    return el;
+  };
+  let recent = []; // 최근에 옮긴 곳 (같은 칸으로 여러 개 옮길 때 한 번에 누르기)
+  function quickMove(x) {
+    const at = parseLoc(x.loc), here = at ? at.room + " " + (at.top ? "위" : cellKey(at)) : "";
+    let room = at ? at.room : Object.keys(SHELVES)[0];
+    const $ = frame(x.name, `<div class="lb">지금 <span class="now" id="ed-now"></span> · 옮길 칸을 누르세요</div>
+      <div class="chips" id="ed-recent"></div><div class="lb">방</div><div class="chips" id="ed-room"></div><div id="ed-shelf"></div>`);
+    $("#ed-now").textContent = x.loc || "위치 미등록";
+    const go = loc => {
+      recent = [loc, ...recent.filter(v => v !== loc)].slice(0, 3);
+      closeSheet(); move(x, loc);
+    };
+    recent.filter(v => v !== here).forEach(v => $("#ed-recent").appendChild(chip("↪ " + v, false, () => go(v))));
+    const draw = () => {
+      $("#ed-room").innerHTML = "";
+      Object.keys(SHELVES).forEach(r => $("#ed-room").appendChild(chip(r, r === room, () => { room = r; draw(); })));
+      drawShelf($("#ed-shelf"), room, "", here, cell => go(room + " " + cell));
+    };
+    draw();
+    if (location.hash !== "#game") location.hash = "game"; // 뒤로가기로 닫히게 (openSheet 와 같은 방식)
+    sheetBg.classList.add("open"); document.body.style.overflow = "hidden";
   }
 
   // 상세 화면에 수정 버튼 달기
@@ -61,6 +148,27 @@
     sheet.querySelector(".close").onclick = closeSheet;
     sheet.scrollTop = 0;
     return s => sheet.querySelector(s);
+  }
+
+  // 누를 수 있는 책장 그림. chosen = 고른 칸, old = 지금 위치("안방 D3")
+  function drawShelf(slot, room, chosen, old, onPick) {
+    slot.innerHTML = "";
+    if (!room) return;
+    const map = shelfMap(room + " A1");
+    map.querySelector(".here")?.classList.remove("here");
+    const pick = (el, key) => {
+      if (chosen === key) el.classList.add("here");
+      else if (old === room + " " + key) el.classList.add("old");
+      el.setAttribute("role", "button"); el.tabIndex = 0; el.setAttribute("aria-label", room + " " + key);
+      el.onclick = () => onPick(key);
+      el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } };
+    };
+    pick(map.querySelector(".shelf-top"), "위");
+    // shelfMap 은 칸을 A열 위→아래, B열 위→아래 … 순서로 만들어요
+    const cells = [...map.querySelectorAll(".cell")]; let i = 0;
+    for (let c = 0; c < SHELVES[room].cols; c++)
+      for (let r = 0; r < rowsOf(SHELVES[room], c); r++) pick(cells[i++], String.fromCharCode(65 + c) + (r + 1));
+    slot.appendChild(map);
   }
 
   function editForm(x) {
@@ -93,23 +201,7 @@
       fill("#ed-best", [...new Set([...nums, x.best].filter(Boolean)), ""], "best", v => v ? v + "인" : "모름");
       const now = newLoc();
       $("#ed-now").textContent = !st.room ? "방을 먼저 골라주세요" : !st.cell ? "칸을 눌러주세요" : now === oldLoc ? now : (oldLoc ? oldLoc + " → " : "") + now;
-      const slot = $("#ed-shelf"); slot.innerHTML = "";
-      if (!st.room) return;
-      const map = shelfMap(st.room + " A1");
-      map.querySelector(".here")?.classList.remove("here");
-      const pick = (el, key) => {
-        if (st.cell === key) el.classList.add("here");
-        else if (oldLoc === st.room + " " + key) el.classList.add("old");
-        el.setAttribute("role", "button"); el.tabIndex = 0; el.setAttribute("aria-label", st.room + " " + key);
-        el.onclick = () => { st.cell = key; draw(); };
-        el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } };
-      };
-      pick(map.querySelector(".shelf-top"), "위");
-      // shelfMap 은 칸을 A열 위→아래, B열 위→아래 … 순서로 만들어요
-      const cells = [...map.querySelectorAll(".cell")]; let i = 0;
-      for (let c = 0; c < SHELVES[st.room].cols; c++)
-        for (let r = 0; r < rowsOf(SHELVES[st.room], c); r++) pick(cells[i++], String.fromCharCode(65 + c) + (r + 1));
-      slot.appendChild(map);
+      drawShelf($("#ed-shelf"), st.room, st.cell, oldLoc, cell => { st.cell = cell; draw(); });
     }
     draw();
 
@@ -158,6 +250,7 @@
       const r = await call({ action: "check" });
       if (r.error === "link") { setKey(""); toast("예전 수정용 링크예요. 새 링크로 열어주세요"); }
       else if (r.ok) toast("✏️ 수정할 수 있어요");
+      update(); // 목록의 위치 버튼 다시 그리기
     } catch {} // 연결이 안 되면 저장할 때 다시 확인해요
   }
   window.addEventListener("hashchange", takeKey);
@@ -168,6 +261,6 @@
     const latest = fetch(EDIT_API).then(r => r.json()).catch(() => null);
     for (let i = 0; i < 50 && !games.length; i++) await new Promise(r => setTimeout(r, 100));
     const r = await latest;
-    if (r && r.ok && r.rows.length > 1) applyRows(r.rows); // 시트를 못 읽으면 data.csv 목록 그대로
+    if (r && r.ok && r.rows.length > 1 && !writes) applyRows(r.rows); // 시트를 못 읽으면 data.csv 목록 그대로
   })();
 })();
