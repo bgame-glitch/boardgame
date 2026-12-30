@@ -245,10 +245,11 @@
     const m = location.hash.match(/^#edit=([\w-]+)$/);
     if (!m) return;
     history.replaceState(null, "", location.pathname + location.search);
+    const old = getKey(); // 잘못된 링크를 열어도 전에 쓰던 열쇠는 지우지 않게
     setKey(m[1]);
     try {
       const r = await call({ action: "check" });
-      if (r.error === "link") { setKey(""); toast("예전 수정용 링크예요. 새 링크로 열어주세요"); }
+      if (r.error === "link") { setKey(old === m[1] ? "" : old); toast("이 링크는 잘렸거나 예전 수정용 링크예요"); }
       else if (r.ok) toast("✏️ 수정할 수 있어요");
       update(); // 목록의 위치 버튼 다시 그리기
     } catch {} // 연결이 안 되면 저장할 때 다시 확인해요
