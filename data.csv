@@ -100,7 +100,7 @@ AI 스페이스 퍼즐,파티,퍼즐,2,5,1,안방 G1,6.4,https://img.boardlife.c
 팀3 그린,협력,순발력,3,6,1,거실 B1,6.4,https://img.boardlife.co.kr/data/boardgame_strategy/2021/02/09/1612856314-420589_w300.jpg,30,11625,1.21,3,당군,
 딕싯,파티,카드게임,3,8,1,거실 B2,7.5,https://img.boardlife.co.kr/data/boardgame_strategy/2021/02/08/1612776654-58068_w300.jpg,30,14,1.19,6,하이요,데이드림 / 하모니
 딕싯: 오딧세이,파티,카드게임,3,12,1,거실 B2,7.3,https://img.boardlife.co.kr/data/photo/2024/02/26/1708930109-612621_w300.jpg,30,850,1.16,6,하이요,
-아이작의 번제: 네 개의 영혼,전략,카드게임,2,4,1,거실 B2,6.4,https://img.boardlife.co.kr/data/boardgame_strategy_reg/2020/05/21/1589995712-247882_w300.jpg,45,12697,2.03,3,하이요,
+아이작의 번제: 네 개의 영혼,전략,카드게임,2,4,1,거실 A5,6.4,https://img.boardlife.co.kr/data/boardgame_strategy_reg/2020/05/21/1589995712-247882_w300.jpg,45,12697,2.03,3,하이요,
 오늘 벚꽃이 죽어버렸다,추리,머더미스터리,5,5,2,거실 A3,5.30,https://murdermysterylog.com/images/km_92.webp,120,mm167,,,하이요,
 탐정 시드 업다이크: Monostatic X,추리,머더미스터리,6,6,2,거실 A3,6.72,https://murdermysterylog.com/images/ud_18.webp,120,mm152,,,하이요,
 안개여각의 죽음,추리,머더미스터리,4,4,2,거실 B3,6.17,https://murdermysterylog.com/images/km_196.webp,100,mm283,,,하이요,
@@ -311,7 +311,7 @@ AI 스페이스 퍼즐,파티,퍼즐,2,5,1,안방 G1,6.4,https://img.boardlife.c
 상인 탐험가들의 길드,전략,롤앤라이트,1,4,1,안방 D3,6.8,https://img.boardlife.co.kr/wys2/swf_upload/2022/07/05/1656958016085084_lg_w300.jpg,45,15765,2.04,2,쏭,
 버니 킹덤,전략,카드게임,2,4,2,안방 D3,6.7,https://img.boardlife.co.kr/wys2/swf_upload/2023/10/17/1697476520545055_lg_w300.jpg,50,6333,2.30,4,쏭,
 윙스팬,전략,엔진빌딩,1,5,2,안방 D3,7.7,https://img.boardlife.co.kr/wys2/swf_upload/2022/01/13/1642061418457210_lg_w300.jpg,55,10661,2.48,3,쏭,유럽 확장
-서스펙트 게임: 클로즈드 서클 미스터리,추리,추리,4,4,2,거실 B2,7.5,https://img.boardlife.co.kr/wys2/swf_upload/2022/01/20/1642679363223500_lg_w300.jpg,300,14526,2.25,4,쏭,
+서스펙트 게임: 클로즈드 서클 미스터리,추리,추리,4,4,2,거실 B3,7.5,https://img.boardlife.co.kr/wys2/swf_upload/2022/01/20/1642679363223500_lg_w300.jpg,300,14526,2.25,4,쏭,
 야단법석 달리기,파티,레이싱,2,6,1,거실 E2,7.7,https://img.boardlife.co.kr/data/photo/2026/05/18/1779089850-698981_w300.jpg,30,21287,1.27,6,쏭,
 꼬치의 달인,파티,순발력,2,4,1,거실 F1,6.4,https://img.boardlife.co.kr/wys2/swf_upload/2022/02/24/1645642462266563_lg_w300.jpg,20,11322,1.20,4,쏭,
 할리갈리 컵스 디럭스,파티,순발력,2,4,1,거실 F1,6.6,https://img.boardlife.co.kr/data/photo/2024/04/27/1714212462-378851_w300.jpg,15,5059,1.04,4,쏭,
@@ -325,3 +325,6 @@ AI 스페이스 퍼즐,파티,퍼즐,2,5,1,안방 G1,6.4,https://img.boardlife.c
 웬디 어른이 되렴,추리,머더미스터리,4,5,2,거실 A3,8.79,https://murdermysterylog.com/images/mmm_1.webp,120,mm6,,5,하이요,
 보성전 살인,추리,머더미스터리,4,4,2,거실 A3,6.11,https://murdermysterylog.com/images/ud_17.webp,120,mm136,,4,하이요,
 사라진 귀걸이를 찾아라,추리,머더미스터리,4,4,2,거실 A3,6.49,https://murdermysterylog.com/images/km_139.webp,120,mm206,,,하이요,
+마녀는 황혼의 종에 사라진다,추리,머더미스터리,6,7,2,거실 B3,5.81,https://murdermysterylog.com/images/mpb_9.webp,150,mm209,,,하이요,
+흰 까마귀 붉게 물들다,추리,머더미스터리,6,7,2,거실 B3,6.35,https://murdermysterylog.com/images/mpb_11.webp,150,mm247,,,하이요,
+죄와 벌의 도서관,추리,머더미스터리,5,6,2,거실 B3,6.57,https://murdermysterylog.com/images/mpb_6.webp,150,mm5,,,하이요,
