@@ -4,22 +4,39 @@
     "dbId": "412730",
     "webUrl": "https://www.daangn.com/kr/group/xgfk9uzqfji2/"
   },
-  "fetchedAt": "2026-12-31T04:19:02.689Z",
+  "fetchedAt": "2027-01-01T04:37:29.830Z",
   "meetups": [
     {
-      "id": "307358449",
-      "name": "[초중급] 2027년 함께 맞이하실 분~",
+      "id": "307432719",
+      "name": "[전략]헤게모니~",
       "image": null,
-      "groupOnly": true,
-      "status": "OPENED",
-      "current": 6,
-      "max": 10,
-      "meetAt": "2026-12-31T10:00:00Z",
+      "groupOnly": false,
+      "status": "CLOSED",
+      "current": 4,
+      "max": 4,
+      "meetAt": "2027-01-01T02:00:00Z",
       "place": {
-        "name": "엘리시아",
+        "name": "아지트",
         "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
-        "lat": 35.6991249656192,
-        "lon": 128.459958325324
+        "lat": 35.69912380231719,
+        "lon": 128.4599382064264
+      },
+      "guests": []
+    },
+    {
+      "id": "307432731",
+      "name": "[전략]왕골 연금술사~",
+      "image": null,
+      "groupOnly": false,
+      "status": "FULLY_RECRUITED",
+      "current": 4,
+      "max": 4,
+      "meetAt": "2027-01-01T10:00:00Z",
+      "place": {
+        "name": "아지트",
+        "address": "대구광역시 달성군 유가읍 테크노중앙대로 326-42",
+        "lat": 35.699122760258604,
+        "lon": 128.45995145448273
       },
       "guests": []
     }
